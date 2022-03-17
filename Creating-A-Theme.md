@@ -19,3 +19,22 @@ Then you want to copy-paste these lines of code into your header.tpl file:
 		<link rel="stylesheet" href="assets/css/main.css" />
 	</head>
 ```
+
+We're not quite where we need to be yet though. We should make use of Mysidia's template variables so we don't have to do as much legwork later.
+
+```html
+<html>
+	<head>
+		<title>{$browser_title}</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		{$header->loadFavicon("{$home}favicon.ico")}
+		{$header->loadStyle("{$home}{$temp}{$theme}/assets/css/main.css")}
+		{$header->loadStyle("{$home}{$css}/menu.css")}
+		{$header->loadStyles()}
+		{$header->loadAdditionalStyle()}
+		{$header->loadScript("//ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js")}
+		{$header->loadScripts()}
+		{$header->loadAdditionalScript()}
+	</head>
+```
