@@ -38,3 +38,76 @@ We're not quite where we need to be yet though. We should make use of Mysidia's 
 		{$header->loadAdditionalScript()}
 	</head>
 ```
+
+That's all of the header.tpl. Save and close it before moving on and creating a template.tpl file. It's quite long so I'm not going to copy it all _here_, but you're basically going to gut it.
+
+```html
+{include file="{$root}{$temp}{$theme}/header.tpl"}
+<body class="is-preload">
+	<!-- Wrapper -->
+	<div id="wrapper">
+		<!-- Main -->
+		<div id="main">
+			<div class="inner">
+				<!-- Header -->
+				<header id="header">
+					<a href="{$path}index" class="logo"><strong>{$site_name}</strong></a>
+									
+					<ul class="icons">
+						<li><a href="../#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
+						<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
+						<li><a href="#" class="icon brands fa-snapchat-ghost"><span class="label">Snapchat</span></a></li>
+						<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+						<li><a href="#" class="icon brands fa-medium-m"><span class="label">Medium</span></a></li>
+					</ul>
+				</header>
+				{$menu}
+				<!-- Content -->
+				<section>
+					<header class="main">
+						<h1>{$document_title}</h1>
+					</header>
+					{$document_content}
+				</section>
+			</div>
+		</div>
+		<!-- Sidebar -->
+		<div id="sidebar">
+			<div class="inner">
+				<!-- Menu -->
+				<nav id="menu">
+					<header class="major">
+						<h2>Menu</h2>
+					</header>
+					{$sidebar}
+				</nav>
+				<!-- Footer -->
+				<footer id="footer">
+					{$footer}
+				</footer>
+			</div>
+		</div>
+	</div>
+	<!-- Scripts -->
+		<script src="{$home}{$temp}{$theme}/assets/js/browser.min.js"></script>
+		<script src="{$home}{$temp}{$theme}/assets/js/breakpoints.min.js"></script>
+		<script src="{$home}{$temp}{$theme}/assets/js/util.js"></script>
+		<script src="{$home}{$temp}{$theme}/assets/js/main.js"></script>
+</body>
+</html>
+```
+
+You may have noticed that I removed this following line of code from the original template:
+```html
+<script src="assets/js/jquery.min.js"></script>
+```
+That's because it causes some conflict that will break certain areas of the site (IE: profile tabs), so be sure to delete it! Now, save and close your template.tpl file.
+
+## Step 3
+Navigate to "Admin CP -> Themes -> Add/Install New Theme" and fill out the Theme Name and Theme Folder. Then, check the box at the bottom that says "The style has been uploaded to the site, and is pending for installation". Do not fill out the other fields!
+
+![Screenshot 2022-03-17 at 11-23-16 Wildlife Park](https://user-images.githubusercontent.com/20864790/158836080-46759e2b-1536-48c6-87ec-007382a0ed76.png)
+
+Click the "Create/Install Theme" button and you should be good to go! Visit "yoursite.com/changestyle" and select the newly created theme. Here's an example of what the myadopts page looks like:
+
+![Screenshot 2022-03-17 at 11-44-34 Wildlife Park](https://user-images.githubusercontent.com/20864790/158838261-e5af0121-9c60-4000-a57a-0117ec7c5d6e.png)
