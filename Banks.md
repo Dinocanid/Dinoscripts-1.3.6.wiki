@@ -1,4 +1,4 @@
-Requires: Database Math
+After some much needed cleanup, here's the bank addon for 1.3.6!
 
 ## Step 1
 Go to phpMyAdmin, (prefix)_users, and create a new column with this info:
